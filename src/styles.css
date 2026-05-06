@@ -2,6 +2,8 @@
 @source "../src";
 @import "tw-animate-css";
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -61,22 +63,41 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@theme inline {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --color-rose-soft: var(--rose-soft);
+  --color-rose-deep: var(--rose-deep);
+  --color-cream: var(--cream);
+}
+
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.995 0.005 350);
+  --foreground: oklch(0.25 0.04 350);
+
+  --rose-soft: oklch(0.92 0.05 350);
+  --rose-deep: oklch(0.72 0.13 355);
+  --cream: oklch(0.98 0.01 60);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.97 0.025 350 / 0.85), oklch(0.92 0.05 350 / 0.7));
+  --gradient-soft: linear-gradient(180deg, oklch(0.995 0.005 350), oklch(0.97 0.025 350));
+  --gradient-pink: linear-gradient(135deg, oklch(0.85 0.09 355), oklch(0.75 0.13 350));
+  --shadow-soft: 0 10px 40px -15px oklch(0.72 0.13 355 / 0.25);
+  --shadow-glow: 0 20px 60px -20px oklch(0.72 0.13 355 / 0.35);
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.72 0.13 355);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.025 350);
+  --secondary-foreground: oklch(0.35 0.08 350);
+  --muted: oklch(0.97 0.015 350);
+  --muted-foreground: oklch(0.5 0.04 350);
+  --accent: oklch(0.92 0.05 350);
+  --accent-foreground: oklch(0.3 0.08 350);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
@@ -140,5 +161,27 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
 }
+
+@layer utilities {
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-soft { background-image: var(--gradient-soft); }
+  .bg-gradient-pink { background-image: var(--gradient-pink); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .font-display { font-family: var(--font-display); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }

@@ -1,4 +1,3 @@
-import heroImg from "@/assets/hero-sweets.jpg";
 import { Button } from "@/components/ui/button";
 import { Heart } from "lucide-react";
 
@@ -6,12 +5,13 @@ export function Hero() {
   return (
     <section id="inicio" className="relative min-h-[90vh] flex items-center overflow-hidden">
       <img
-        src={heroImg}
+        src="/imagens/hero-sweets.jpg"
         alt="Doces artesanais da Delícias Bellale"
         width={1920}
         height={1280}
         className="absolute inset-0 w-full h-full object-cover"
       />
+
       <div className="absolute inset-0 bg-gradient-hero" />
       <div className="absolute inset-0 bg-background/40" />
 

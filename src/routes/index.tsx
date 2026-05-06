@@ -24,8 +24,8 @@ function Index() {
     <main>
       <Header />
       <Hero />
-      <About />
       <Products />
+      <About />
       <Testimonials />
       <Contact />
       <Footer />
